@@ -1,0 +1,28 @@
+
+<!-- <div class="card" > -->
+  <div class="d-flex gap-2">
+    <div class="d-none d-xl-block card file-manager">
+      <side-panel />
+    </div>
+
+    <ng-template #sidebar let-offcanvas class="offcanvas-xl offcanvas-start  file-manager" tabindex="-1"
+      id="fileManagerSidebar" aria-labelledby="fileManagerSidebarLabel">
+      <side-panel />
+    </ng-template>
+
+    <div class="w-100 border-start card">
+
+      <div class="p-3 d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-sm btn-icon btn-light d-xxl-none d-flex p-1" (click)="openSidebar(sidebar)">
+            <i class="ri-menu-2-line lh-1 fs-17"></i>
+        </button>
+
+        <h4 class="header-title me-auto">Files</h4>
+        <a href="javascript:void(0);" class="link-reset fw-medium text-decoration-underline link-offset-2">View
+            All <i class="ri-arrow-right-line"></i></a>
+    </div>
+
+      <recent-files />
+    </div>
+  </div>
+<!-- </div> -->

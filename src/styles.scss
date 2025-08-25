@@ -1,0 +1,10 @@
+/* You can add global styles to this file, and also import other style files */
+@use "../node_modules/leaflet/dist/leaflet.css";
+@use "flatpickr/dist/flatpickr.css";
+@use "nouislider/dist/nouislider.css";
+@use "quill/dist/quill.bubble.css";
+@use "dropzone/dist/dropzone.css";
+@use "choices.js/src/styles/choices";
+@use "jsvectormap/dist/css/jsvectormap.min.css";
+@use '../public/assets/scss/icons.scss';
+@use '../public/assets/scss/app.scss';

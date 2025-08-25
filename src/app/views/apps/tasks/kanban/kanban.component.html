@@ -1,0 +1,188 @@
+<div class="row" cdkDropListGroup>
+  <div class="col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-body pt-0 px-0">
+          <div class="dropdown float-end" ngbDropdown>
+            <a href="javascript:void(0);" ngbDropdownToggle class="dropdown-toggle drop-arrow-none"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="ri-more-2-fill m-0 text-muted h3"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end" ngbDropdownMenu>
+              <a class="dropdown-item" href="javascript:void(0);">Edit</a>
+              <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+              <a class="dropdown-item" href="javascript:void(0);">Add Members</a>
+              <a class="dropdown-item" href="javascript:void(0);">Add Due Date</a>
+            </div>
+          </div> <!-- end dropdown -->
+
+          <h4 class="header-title">Upcoming</h4>
+        </div>
+        <div class="tasklist" cdkDropList [cdkDropListData]="taskList1" id="list-1" (cdkDropListDropped)="drop($event)">
+          @for (item of taskList1; track item) {
+            <div class="card" cdkDrag>
+              <div class="card-body">
+              <span [ngClass]="
+              item.priority === 'high' ? ' badge bg-soft-danger text-danger float-end' :   item.priority === 'medium' ? ' badge bg-soft-warning text-warning float-end' : 'badge bg-soft-success text-success float-end'
+             ">{{ item.priority }}</span>
+                <h5 class="mt-0"><a href="javascript: void(0);" class="text-dark fw-semibold">
+                  {{ item.title }}
+                </a></h5>
+                <div class="form-check float-end ps-0">
+                  <input class="form-check-input" type="checkbox" value="">
+                </div>
+                <p>{{ item.description }}</p>
+                <div class="clearfix"></div>
+                <div class="row">
+                  <div class="col">
+                    <p class="font-13 mt-2 mb-0"><i class="ri-calendar-event-line me-1"></i>
+                      {{ item.deadline }}</p>
+                  </div>
+                  <div class="col-auto">
+                    <div class="text-end">
+                      @for (assignee of item.assignees; track assignee) {
+                        <a href="javascript: void(0);" class="text-muted">
+                          <img [src]="assignee.image" alt="task-user" class="avatar-sm img-thumbnail rounded-circle">
+                        </a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+
+        </div>
+        <a href="javascript: void(0);" class="btn btn-primary w-100 mt-3 "><i class="ri-add-line"></i> Add
+          New</a>
+      </div>
+    </div>
+  </div> <!-- end col -->
+
+  <div class="col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-body pt-0 px-0">
+          <div class="dropdown float-end" ngbDropdown>
+            <a href="javascript:void(0);" ngbDropdownToggle class="dropdown-toggle drop-arrow-none"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="ri-more-2-fill m-0 text-muted h3"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end" ngbDropdownMenu>
+              <a class="dropdown-item" href="javascript:void(0);">Edit</a>
+              <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+              <a class="dropdown-item" href="javascript:void(0);">Add Members</a>
+              <a class="dropdown-item" href="javascript:void(0);">Add Due Date</a>
+            </div>
+          </div> <!-- end dropdown -->
+
+          <h4 class="header-title">In Progress</h4>
+        </div>
+
+        <div class="tasklist list-unstyled" cdkDropList [cdkDropListData]="taskList2" id="list-2"
+             (cdkDropListDropped)="drop($event)">
+
+
+          @for (item of taskList2; track item) {
+            <div class="card" cdkDrag>
+              <div class="card-body">
+              <span [ngClass]="
+              item.priority === 'high' ? ' badge bg-soft-danger text-danger float-end' :   item.priority === 'medium' ? ' badge bg-soft-warning text-warning float-end' : 'badge bg-soft-success text-success float-end'
+             ">{{ item.priority }}</span>
+                <h5 class="mt-0"><a href="javascript: void(0);" class="text-dark fw-semibold">
+                  {{ item.title }}
+                </a></h5>
+                <div class="form-check float-end ps-0">
+                  <input class="form-check-input" type="checkbox" value="">
+                </div>
+                <p>{{ item.description }}</p>
+                <div class="clearfix"></div>
+                <div class="row">
+                  <div class="col">
+                    <p class="font-13 mt-2 mb-0"><i class="ri-calendar-event-line me-1"></i>
+                      {{ item.deadline }}</p>
+                  </div>
+                  <div class="col-auto">
+                    <div class="text-end">
+                      @for (assignee of item.assignees; track assignee) {
+                        <a href="javascript: void(0);" class="text-muted">
+                          <img [src]="assignee.image" alt="task-user" class="avatar-sm img-thumbnail rounded-circle">
+                        </a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+        </div>
+        <a href="javascript: void(0);" class="btn btn-primary w-100 mt-3 "><i class="ri-add-line"></i> Add
+          New</a>
+      </div>
+    </div> <!-- end card -->
+  </div> <!-- end col -->
+
+  <div class="col-lg-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="card-body pt-0 px-0">
+          <div class="dropdown float-end" ngbDropdown>
+            <a href="javascript:void(0);" ngbDropdownToggle class="dropdown-toggle drop-arrow-none"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="ri-more-2-fill m-0 text-muted h3"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end" ngbDropdownMenu>
+              <a class="dropdown-item" href="javascript:void(0);">Edit</a>
+              <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+              <a class="dropdown-item" href="javascript:void(0);">Add Members</a>
+              <a class="dropdown-item" href="javascript:void(0);">Add Due Date</a>
+            </div>
+          </div> <!-- end dropdown -->
+
+          <h4 class="header-title">Completed</h4>
+        </div>
+
+        <div class="tasklist list-unstyled" cdkDropList [cdkDropListData]="taskList3" id="list-3"
+             (cdkDropListDropped)="drop($event)">
+          @for (item of taskList3; track item) {
+            <div class="card" cdkDrag>
+              <div class="card-body">
+              <span [ngClass]="
+              item.priority === 'high' ? ' badge bg-soft-danger text-danger float-end' :   item.priority === 'medium' ? ' badge bg-soft-warning text-warning float-end' : 'badge bg-soft-success text-success float-end'
+             ">{{ item.priority }}</span>
+                <h5 class="mt-0"><a href="javascript: void(0);" class="text-dark fw-semibold">
+                  {{ item.title }}
+                </a></h5>
+                <div class="form-check float-end ps-0">
+                  <input class="form-check-input" type="checkbox" value="">
+                </div>
+                <p>{{ item.description }}</p>
+                <div class="clearfix"></div>
+                <div class="row">
+                  <div class="col">
+                    <p class="font-13 mt-2 mb-0"><i class="ri-calendar-event-line me-1"></i>
+                      {{ item.deadline }}</p>
+                  </div>
+                  <div class="col-auto">
+                    <div class="text-end">
+                      @for (assignee of item.assignees; track assignee) {
+                        <a href="javascript: void(0);" class="text-muted">
+                          <img [src]="assignee.image" alt="task-user" class="avatar-sm img-thumbnail rounded-circle">
+                        </a>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        <a href="javascript: void(0);" class="btn btn-primary w-100 mt-3 "><i class="ri-add-line"></i> Add
+          New</a>
+      </div>
+    </div> <!-- end card -->
+  </div> <!-- end col -->
+
+</div>

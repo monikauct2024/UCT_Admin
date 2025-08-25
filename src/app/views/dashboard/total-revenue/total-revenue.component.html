@@ -1,0 +1,58 @@
+<div class="card">
+    <div class="d-flex card-header justify-content-between align-items-center border-bottom border-dashed">
+        <h4 class="header-title">Total Revenue</h4>
+        <div class="dropdown" ngbDropdown>
+            <a href="javascript:void(0);" ngbDropdownToggle class="dropdown-toggle drop-arrow-none card-drop"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="ri-more-2-fill fs-18"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end" ngbDropdownMenu>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Sales Report</a>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Export Report</a>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Profit</a>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Action</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-0 pt-1">
+        <div dir="ltr" class="px-2">
+            <div id="revenue-chart" class="apex-charts" data-colors="#10c469,#35b8e0">
+                <apx-chart [series]="totalrevenueChart.series!" [chart]="totalrevenueChart.chart!"
+                    [plotOptions]="totalrevenueChart.plotOptions!" [xaxis]="totalrevenueChart.xaxis!"
+                    [stroke]="totalrevenueChart.stroke!" [dataLabels]="totalrevenueChart.dataLabels!" 
+                    [colors]="totalrevenueChart.colors!"  [tooltip]="totalrevenueChart.tooltip!"/>
+            </div>
+        </div>
+
+        <div class="border-top border-dashed mt-2">
+            <div class="row text-center align-items-center g-0">
+                <div class="col-md-4 col-12">
+                    <p class="text-muted mb-0">Payments</p>
+                    <img src="assets/images/cards/american-express.svg" alt="user-card" height="36" />
+                    <img src="assets/images/cards/discover-card.svg" alt="user-card" height="36" />
+                    <img src="assets/images/cards/mastercard.svg" alt="user-card" height="36" />
+                </div>
+                <div class="col-md-4 col-6 border-start border-end border-dashed">
+                    <p class="text-muted mt-3 mb-1">Expenses</p>
+                    <h4 class="mb-3">
+                        <span class="ri-arrow-left-up-box-line text-danger me-1"></span>
+                        <span>$15.07k</span>
+                    </h4>
+                </div>
+                <div class="col-md-4 col">
+                    <p class="text-muted mt-3 mb-1">Revenue</p>
+                    <h4 class="mb-3">
+                        <span class="ri-arrow-left-down-box-line text-success me-1"></span>
+                        <span>$45.5k</span>
+                    </h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

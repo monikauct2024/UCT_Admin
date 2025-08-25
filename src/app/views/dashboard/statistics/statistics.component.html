@@ -1,0 +1,58 @@
+<div class="card">
+    <div class="d-flex card-header justify-content-between align-items-center border-bottom border-dashed">
+        <h4 class="header-title">Statistics</h4>
+        <div class="dropdown" ngbDropdown>
+            <a href="javascript:void(0);" ngbDropdownToggle class="dropdown-toggle drop-arrow-none card-drop" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="ri-more-2-fill fs-18"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end" ngbDropdownMenu>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Sales Report</a>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Export Report</a>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Profit</a>
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item">Action</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-0 pt-1">
+        <div dir="ltr" class="px-1">
+            <div id="statistics-chart" class="apex-charts" data-colors="#188ae2">
+                <apx-chart [series]="statisticsChart.series!" [chart]="statisticsChart.chart!"
+                                [plotOptions]="statisticsChart.plotOptions!" [xaxis]="statisticsChart.xaxis!"
+                                [colors]="statisticsChart.colors!" [stroke]="statisticsChart.stroke!"/>
+            </div>
+        </div>
+
+        <div class="border-top border-dashed mt-2">
+            <div class="row text-center align-items-center g-0">
+                <div class="col-md-4 col-6">
+                    <p class="text-muted mt-3 mb-1">Revenue</p>
+                    <h4 class="mb-3">
+                        <span class="ri-arrow-left-down-box-line text-success me-1"></span>
+                        <span>$29.5k</span>
+                    </h4>
+                </div>
+                <div class="col-md-4 col-6 border-start border-end border-dashed">
+                    <p class="text-muted mt-3 mb-1">Expenses</p>
+                    <h4 class="mb-3">
+                        <span class="ri-arrow-left-up-box-line text-danger me-1"></span>
+                        <span>$15.07k</span>
+                    </h4>
+                </div>
+                <div class="col-md-4 col">
+                    <p class="text-muted mt-3 mb-1">Revenue</p>
+                    <h4 class="mb-3">
+                        <span class="ri-arrow-left-down-box-line text-success me-1"></span>
+                        <span>$71.5k</span>
+                    </h4>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

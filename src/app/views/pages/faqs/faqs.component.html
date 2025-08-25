@@ -1,0 +1,234 @@
+
+<div class="row">
+  <div class="col-xl-3">
+    <div class="bg-body-secondary shadow rounded docs-nav">
+      <ul class="nav bg-transparent flex-column fs-15 ps-2">
+        <li class="nav-item">
+          <a
+            (click)="scrollToElement('general')"
+            class="nav-link cursor-pointer"
+            >General</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            (click)="scrollToElement('integration')"
+            class="nav-link cursor-pointer"
+            >Integration</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            (click)="scrollToElement('payment')"
+            class="nav-link cursor-pointer"
+            >Payment</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            (click)="scrollToElement('shipping')"
+            class="nav-link cursor-pointer"
+            >Shipping</a
+          >
+        </li>
+        <li class="nav-item">
+          <a (click)="scrollToElement('return')" class="nav-link cursor-pointer"
+            >Return</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-xl-9">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-3 anchor" id="general">General FAQ's</h4>
+        <div
+          ngbAccordion
+          [closeOthers]="true"
+          class="accordion"
+          id="accordionExample"
+        >
+          @for (item of faqData.General; track $index; let first = $first) {
+            <div ngbAccordionItem [collapsed]="first ? false : true">
+              <h2 ngbAccordionHeader>
+                <button
+                  ngbAccordionButton
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="true"
+                  aria-controls="collapseOne"
+                >
+                  {{ item.question }}
+                </button>
+              </h2>
+              <div
+                id="collapseOne"
+                ngbAccordionCollapse
+                class="show"
+                data-bs-parent="#accordionExample"
+              >
+                <div ngbAccordionBody>
+                  {{ item.answer }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-3 anchor" id="integration">Integration</h4>
+        <div
+          ngbAccordion
+          [closeOthers]="true"
+          class="accordion"
+          id="accordionExample"
+        >
+          @for (item of faqData.Integration; track $index; let first = $first) {
+            <div ngbAccordionItem [collapsed]="first ? false : true">
+              <h2 ngbAccordionHeader>
+                <button
+                  ngbAccordionButton
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="true"
+                  aria-controls="collapseOne"
+                >
+                  {{ item.question }}
+                </button>
+              </h2>
+              <div
+                id="collapseOne"
+                ngbAccordionCollapse
+                class="show"
+                data-bs-parent="#accordionExample"
+              >
+                <div ngbAccordionBody>
+                  {{ item.answer }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-3 anchor" id="payment">Payment</h4>
+        <div
+          ngbAccordion
+          [closeOthers]="true"
+          class="accordion"
+          id="accordionExample"
+        >
+          @for (item of faqData.Payments; track $index; let first = $first) {
+            <div ngbAccordionItem [collapsed]="first ? false : true">
+              <h2 ngbAccordionHeader>
+                <button
+                  ngbAccordionButton
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="true"
+                  aria-controls="collapseOne"
+                >
+                  {{ item.question }}
+                </button>
+              </h2>
+              <div
+                id="collapseOne"
+                ngbAccordionCollapse
+                class="show"
+                data-bs-parent="#accordionExample"
+              >
+                <div ngbAccordionBody>
+                  {{ item.answer }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-3 anchor" id="shipping">Shipping</h4>
+        <div
+          ngbAccordion
+          [closeOthers]="true"
+          class="accordion"
+          id="accordionExample"
+        >
+          @for (item of faqData.Shipping; track $index; let first = $first) {
+            <div ngbAccordionItem [collapsed]="first ? false : true">
+              <h2 ngbAccordionHeader>
+                <button
+                  ngbAccordionButton
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="true"
+                  aria-controls="collapseOne"
+                >
+                  {{ item.question }}
+                </button>
+              </h2>
+              <div
+                id="collapseOne"
+                ngbAccordionCollapse
+                class="show"
+                data-bs-parent="#accordionExample"
+              >
+                <div ngbAccordionBody>
+                  {{ item.answer }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h4 class="card-title mb-3 anchor" id="return">Return</h4>
+        <div
+          ngbAccordion
+          [closeOthers]="true"
+          class="accordion"
+          id="accordionExample"
+        >
+          @for (item of faqData.Return; track $index; let first = $first) {
+            <div ngbAccordionItem [collapsed]="first ? false : true">
+              <h2 ngbAccordionHeader>
+                <button
+                  ngbAccordionButton
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="true"
+                  aria-controls="collapseOne"
+                >
+                  {{ item.question }}
+                </button>
+              </h2>
+              <div
+                id="collapseOne"
+                ngbAccordionCollapse
+                class="show"
+                data-bs-parent="#accordionExample"
+              >
+                <div ngbAccordionBody>
+                  {{ item.answer }}
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

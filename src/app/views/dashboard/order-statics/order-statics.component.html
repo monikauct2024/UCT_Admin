@@ -1,0 +1,60 @@
+<div class="card">
+    <div
+        class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 border-bottom border-dashed">
+        <h4 class="header-title">Orders Statistics</h4>
+
+        <div class="d-flex gap-2 justify-content-end text-end">
+            <a href="javascript:void(0);" class="btn btn-sm btn-light">Refresh <i class="ri-refresh-line ms-1"></i></a>
+        </div>
+    </div>
+    <div class="card-body pt-2">
+        <div dir="ltr">
+            <div id="data-visits-chart" class="apex-charts" data-colors="#5b69bc,#ff8acc,#10c469,#35b8e0">
+                <apx-chart [series]="orderStatic.series!" [chart]="orderStatic.chart!"
+                    [legend]="orderStatic.legend!" [labels]="orderStatic.labels!"
+                    [colors]="orderStatic.colors!" [stroke]="orderStatic.stroke!" />
+            </div>
+
+            <div class="row mt-3">
+                <div class="col">
+                    <div class="d-flex justify-content-between align-items-center p-1">
+                        <div>
+                            <i class="ri-circle-fill fs-12 align-middle me-1 text-primary"></i>
+                            <span class="align-middle fw-semibold">Direct</span>
+                        </div>
+                        <span class="fw-semibold text-muted float-end"><i class="ri-arrow-down-s-fill text-danger"></i>
+                            965</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center p-1">
+                        <div>
+                            <i class="ri-circle-fill fs-12 text-secondary align-middle me-1"></i>
+                            <span class="align-middle fw-semibold">Social</span>
+                        </div>
+                        <span class="fw-semibold text-muted float-end"><i class="ri-arrow-up-s-fill text-success"></i>
+                            75</span>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="d-flex justify-content-between align-items-center p-1">
+                        <div>
+                            <i class="ri-circle-fill fs-12 text-success align-middle me-1"></i>
+                            <span class="align-middle fw-semibold"> Marketing</span>
+                        </div>
+                        <span class="fw-semibold text-muted float-end"><i class="ri-arrow-up-s-fill text-success"></i>
+                            102</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center p-1">
+                        <div>
+                            <i class="ri-circle-fill fs-12 text-info align-middle me-1"></i>
+                            <span class="align-middle fw-semibold">Affiliates</span>
+                        </div>
+                        <span class="fw-semibold text-muted float-end"><i class="ri-arrow-down-s-fill text-danger"></i>
+                            96</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- end card-body-->
+</div>
